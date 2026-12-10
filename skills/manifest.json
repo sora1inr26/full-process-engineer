@@ -1,0 +1,677 @@
+{
+  "version": "2026-11-30.1",
+  "curatedAt": "2026-11-30",
+  "note": "Curated stage-to-expert skill matrix. Only repositories with explicit permissive licenses are vendored. Anthropic and Vercel Labs skill repositories were evaluated but not vendored because no explicit license file was present at the pinned commit.",
+  "sources": [
+    {
+      "id": "mattpocock",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "licensePath": "vendor/mattpocock/LICENSE",
+      "homepage": "https://github.com/mattpocock/skills"
+    },
+    {
+      "id": "superpowers",
+      "author": "Jesse Vincent / Superpowers",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "licensePath": "vendor/superpowers/LICENSE",
+      "homepage": "https://github.com/obra/superpowers"
+    },
+    {
+      "id": "sentry",
+      "author": "Sentry Engineering",
+      "repo": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "license": "Apache-2.0",
+      "licensePath": "vendor/sentry/LICENSE",
+      "homepage": "https://github.com/getsentry/skills"
+    },
+    {
+      "id": "microsoft",
+      "author": "Microsoft Azure",
+      "repo": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "licensePath": "vendor/microsoft/LICENSE",
+      "homepage": "https://github.com/microsoft/skills"
+    },
+    {
+      "id": "cloudflare",
+      "author": "Cloudflare",
+      "repo": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "license": "Apache-2.0",
+      "licensePath": "vendor/cloudflare/LICENSE",
+      "homepage": "https://github.com/cloudflare/skills"
+    },
+    {
+      "id": "playwright",
+      "author": "lackeyjb",
+      "repo": "lackeyjb/playwright-skill",
+      "commit": "dd47a6a023e249eb1b36e9e943eab89d0900865d",
+      "license": "MIT",
+      "licensePath": "vendor/playwright/LICENSE",
+      "homepage": "https://github.com/lackeyjb/playwright-skill"
+    }
+  ],
+  "skills": [
+    {
+      "id": "mattpocock/to-spec",
+      "name": "to-spec",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/to-spec/SKILL.md",
+      "stages": [
+        "requirements"
+      ],
+      "roles": [
+        "m1_requirement_author",
+        "m2_requirement_analyst"
+      ],
+      "why": "把对话与材料合成可执行规格，强调问题、用户故事、实现决策、测试决策与范围外。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/to-spec/SKILL.md"
+    },
+    {
+      "id": "mattpocock/domain-modeling",
+      "name": "domain-modeling",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/domain-modeling/SKILL.md",
+      "stages": [
+        "requirements"
+      ],
+      "roles": [
+        "m1_requirement_author"
+      ],
+      "why": "用统一语言、边界场景和 ADR 约束需求与实现，减少术语漂移。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md"
+    },
+    {
+      "id": "mattpocock/codebase-design",
+      "name": "codebase-design",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/codebase-design/SKILL.md",
+      "stages": [
+        "development"
+      ],
+      "roles": [
+        "architect",
+        "coder"
+      ],
+      "why": "深模块、小接口、清晰 seam，直接约束计划与代码结构。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/codebase-design/SKILL.md"
+    },
+    {
+      "id": "mattpocock/to-tickets",
+      "name": "to-tickets",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/to-tickets/SKILL.md",
+      "stages": [
+        "development"
+      ],
+      "roles": [
+        "architect"
+      ],
+      "why": "把需求拆成可独立实现、可验证的垂直切片。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/to-tickets/SKILL.md"
+    },
+    {
+      "id": "mattpocock/implement",
+      "name": "implement",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/implement/SKILL.md",
+      "stages": [
+        "development"
+      ],
+      "roles": [
+        "coder"
+      ],
+      "why": "按 spec/ticket 实现，频繁类型检查、单测与完整测试。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/implement/SKILL.md"
+    },
+    {
+      "id": "mattpocock/tdd",
+      "name": "tdd",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/tdd/SKILL.md",
+      "stages": [
+        "development",
+        "testing"
+      ],
+      "roles": [
+        "coder",
+        "fixer"
+      ],
+      "why": "红-绿-重构与测试接缝纪律，防止实现先行。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/tdd/SKILL.md"
+    },
+    {
+      "id": "mattpocock/code-review",
+      "name": "code-review",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/code-review/SKILL.md",
+      "stages": [
+        "requirements",
+        "development",
+        "testing"
+      ],
+      "roles": [],
+      "why": "两轴审查：标准与规格，配套代码异味基线。保留为可选审查参考。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/code-review/SKILL.md"
+    },
+    {
+      "id": "mattpocock/diagnosing-bugs",
+      "name": "diagnosing-bugs",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/diagnosing-bugs/SKILL.md",
+      "stages": [
+        "development",
+        "testing",
+        "operations"
+      ],
+      "roles": [
+        "fixer"
+      ],
+      "why": "先建立可失败反馈回路，再最小化、假设、修复和回归。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/diagnosing-bugs/SKILL.md"
+    },
+    {
+      "id": "mattpocock/retro",
+      "name": "retro",
+      "sourceId": "mattpocock",
+      "path": "vendor/mattpocock/engineering/retro/SKILL.md",
+      "stages": [
+        "operations"
+      ],
+      "roles": [
+        "retro"
+      ],
+      "why": "从会话与交付过程提炼可执行的环境改进，而不是写项目流水账。",
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/retro/SKILL.md"
+    },
+    {
+      "id": "superpowers/brainstorming",
+      "name": "brainstorming",
+      "sourceId": "superpowers",
+      "path": "vendor/superpowers/brainstorming/SKILL.md",
+      "stages": [
+        "requirements"
+      ],
+      "roles": [
+        "m1_requirement_author"
+      ],
+      "why": "先挖掘真实意图和边界，再写规格，专门解决“做出来却不是用户想要的”。",
+      "author": "Jesse Vincent / Superpowers",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers",
+      "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md"
+    },
+    {
+      "id": "superpowers/writing-plans",
+      "name": "writing-plans",
+      "sourceId": "superpowers",
+      "path": "vendor/superpowers/writing-plans/SKILL.md",
+      "stages": [
+        "development"
+      ],
+      "roles": [
+        "architect"
+      ],
+      "why": "为没看过代码库的工程师写精确到文件、接口、测试的 bite-sized 计划。",
+      "author": "Jesse Vincent / Superpowers",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers",
+      "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md"
+    },
+    {
+      "id": "superpowers/executing-plans",
+      "name": "executing-plans",
+      "sourceId": "superpowers",
+      "path": "vendor/superpowers/executing-plans/SKILL.md",
+      "stages": [
+        "development"
+      ],
+      "roles": [
+        "coder"
+      ],
+      "why": "按计划逐任务执行，用 TDD 作为每步门禁，最后做全分支审查。",
+      "author": "Jesse Vincent / Superpowers",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers",
+      "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans/SKILL.md"
+    },
+    {
+      "id": "superpowers/test-driven-development",
+      "name": "test-driven-development",
+      "sourceId": "superpowers",
+      "path": "vendor/superpowers/test-driven-development/SKILL.md",
+      "stages": [
+        "testing"
+      ],
+      "roles": [
+        "test_author"
+      ],
+      "why": "更严格的 TDD 行为约束：没有看到失败测试，就不算验证。",
+      "author": "Jesse Vincent / Superpowers",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers",
+      "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md"
+    },
+    {
+      "id": "superpowers/systematic-debugging",
+      "name": "systematic-debugging",
+      "sourceId": "superpowers",
+      "path": "vendor/superpowers/systematic-debugging/SKILL.md",
+      "stages": [
+        "development",
+        "testing",
+        "operations"
+      ],
+      "roles": [
+        "test_analyst",
+        "fixer",
+        "ops"
+      ],
+      "why": "先根因、后修复，用紧反馈回路定位问题，避免症状补丁。",
+      "author": "Jesse Vincent / Superpowers",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers",
+      "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md"
+    },
+    {
+      "id": "superpowers/verification-before-completion",
+      "name": "verification-before-completion",
+      "sourceId": "superpowers",
+      "path": "vendor/superpowers/verification-before-completion/SKILL.md",
+      "stages": [
+        "development",
+        "deployment"
+      ],
+      "roles": [
+        "auditor",
+        "deployer"
+      ],
+      "why": "没有新鲜验证证据，不允许声称完成、修复或通过。",
+      "author": "Jesse Vincent / Superpowers",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers",
+      "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md"
+    },
+    {
+      "id": "sentry/code-review",
+      "name": "code-review",
+      "sourceId": "sentry",
+      "path": "vendor/sentry/code-review/SKILL.md",
+      "stages": [
+        "development",
+        "testing"
+      ],
+      "roles": [
+        "auditor",
+        "test_analyst"
+      ],
+      "why": "Sentry 生产工程审查清单：运行时错误、性能、副作用、测试与设计。",
+      "author": "Sentry Engineering",
+      "repo": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/getsentry/skills",
+      "source": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/code-review/SKILL.md"
+    },
+    {
+      "id": "sentry/find-bugs",
+      "name": "find-bugs",
+      "sourceId": "sentry",
+      "path": "vendor/sentry/find-bugs/SKILL.md",
+      "stages": [
+        "testing"
+      ],
+      "roles": [
+        "test_analyst"
+      ],
+      "why": "从完整 diff 和攻击面出发找 bug、安全与质量问题。",
+      "author": "Sentry Engineering",
+      "repo": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/getsentry/skills",
+      "source": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/find-bugs/SKILL.md"
+    },
+    {
+      "id": "sentry/security-review",
+      "name": "security-review",
+      "sourceId": "sentry",
+      "path": "vendor/sentry/security-review/SKILL.md",
+      "stages": [
+        "development",
+        "deployment",
+        "operations"
+      ],
+      "roles": [
+        "auditor"
+      ],
+      "why": "基于 OWASP 的高置信度安全审查，报告可利用漏洞而不是泛泛风险。",
+      "author": "Sentry Engineering",
+      "repo": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/getsentry/skills",
+      "source": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/security-review/SKILL.md"
+    },
+    {
+      "id": "sentry/doc-coauthoring",
+      "name": "doc-coauthoring",
+      "sourceId": "sentry",
+      "path": "vendor/sentry/doc-coauthoring/SKILL.md",
+      "stages": [
+        "requirements"
+      ],
+      "roles": [
+        "m2_requirement_analyst"
+      ],
+      "why": "结构化协作写文档：先对齐上下文，再逐段共创和验证。",
+      "author": "Sentry Engineering",
+      "repo": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/getsentry/skills",
+      "source": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/doc-coauthoring/SKILL.md"
+    },
+    {
+      "id": "microsoft/azure-validate",
+      "name": "azure-validate",
+      "sourceId": "microsoft",
+      "path": "vendor/microsoft/azure/azure-validate/SKILL.md",
+      "stages": [
+        "deployment"
+      ],
+      "roles": [
+        "deployer"
+      ],
+      "when": [
+        "azure",
+        "azd",
+        "bicep",
+        "aks",
+        "app service"
+      ],
+      "why": "Microsoft 官方 Azure 预部署验证：配置、IaC、RBAC、托管身份与前置条件。",
+      "author": "Microsoft Azure",
+      "repo": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "homepage": "https://github.com/microsoft/skills",
+      "source": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-skills/skills/azure-validate/SKILL.md"
+    },
+    {
+      "id": "microsoft/azure-deploy",
+      "name": "azure-deploy",
+      "sourceId": "microsoft",
+      "path": "vendor/microsoft/azure/azure-deploy/SKILL.md",
+      "stages": [
+        "deployment"
+      ],
+      "roles": [
+        "deployer"
+      ],
+      "when": [
+        "azure",
+        "azd",
+        "bicep",
+        "aks",
+        "app service"
+      ],
+      "why": "Microsoft 官方 Azure 部署执行与错误恢复，要求先通过 azure-validate。",
+      "author": "Microsoft Azure",
+      "repo": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "homepage": "https://github.com/microsoft/skills",
+      "source": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-skills/skills/azure-deploy/SKILL.md"
+    },
+    {
+      "id": "microsoft/azure-reliability",
+      "name": "azure-reliability",
+      "sourceId": "microsoft",
+      "path": "vendor/microsoft/azure/azure-reliability/SKILL.md",
+      "stages": [
+        "operations"
+      ],
+      "roles": [
+        "ops"
+      ],
+      "when": [
+        "azure",
+        "azd",
+        "bicep",
+        "aks",
+        "app service"
+      ],
+      "why": "Microsoft 官方可靠性评估：区域冗余、ZRS、健康探针、多区域故障转移。",
+      "author": "Microsoft Azure",
+      "repo": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "homepage": "https://github.com/microsoft/skills",
+      "source": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-skills/skills/azure-reliability/SKILL.md"
+    },
+    {
+      "id": "microsoft/azure-diagnostics",
+      "name": "azure-diagnostics",
+      "sourceId": "microsoft",
+      "path": "vendor/microsoft/azure/azure-diagnostics/SKILL.md",
+      "stages": [
+        "operations"
+      ],
+      "roles": [
+        "ops"
+      ],
+      "when": [
+        "azure",
+        "azd",
+        "bicep",
+        "aks",
+        "app service"
+      ],
+      "why": "Microsoft 官方 Azure 生产诊断：AppLens、Azure Monitor、资源健康与安全分诊。",
+      "author": "Microsoft Azure",
+      "repo": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "homepage": "https://github.com/microsoft/skills",
+      "source": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md"
+    },
+    {
+      "id": "microsoft/assess-observability-health",
+      "name": "assess-observability-health",
+      "sourceId": "microsoft",
+      "path": "vendor/microsoft/azure/assess-observability-health/SKILL.md",
+      "stages": [
+        "operations"
+      ],
+      "roles": [
+        "ops"
+      ],
+      "when": [
+        "azure",
+        "azd",
+        "bicep",
+        "aks",
+        "app service"
+      ],
+      "why": "Microsoft 官方可观测性健康评估，适合上线后巡检与维护期审查。",
+      "author": "Microsoft Azure",
+      "repo": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "homepage": "https://github.com/microsoft/skills",
+      "source": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-observability/skills/assess-observability-health/SKILL.md"
+    },
+    {
+      "id": "cloudflare/wrangler",
+      "name": "wrangler",
+      "sourceId": "cloudflare",
+      "path": "vendor/cloudflare/wrangler/SKILL.md",
+      "stages": [
+        "deployment"
+      ],
+      "roles": [
+        "deployer"
+      ],
+      "when": [
+        "cloudflare",
+        "wrangler",
+        "workers",
+        "pages"
+      ],
+      "why": "Cloudflare 官方 Wrangler 部署、预览和资源管理指引，避免记忆过期 CLI 参数。",
+      "author": "Cloudflare",
+      "repo": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/cloudflare/skills",
+      "source": "https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/wrangler/SKILL.md"
+    },
+    {
+      "id": "cloudflare/workers-best-practices",
+      "name": "workers-best-practices",
+      "sourceId": "cloudflare",
+      "path": "vendor/cloudflare/workers-best-practices/SKILL.md",
+      "stages": [
+        "development",
+        "deployment"
+      ],
+      "roles": [
+        "deployer"
+      ],
+      "when": [
+        "cloudflare",
+        "wrangler",
+        "workers",
+        "pages"
+      ],
+      "why": "Cloudflare 官方 Workers 生产实践：配置、可观测性、运行时模式与平台 API。",
+      "author": "Cloudflare",
+      "repo": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/cloudflare/skills",
+      "source": "https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/workers-best-practices/SKILL.md"
+    },
+    {
+      "id": "cloudflare/web-perf",
+      "name": "web-perf",
+      "sourceId": "cloudflare",
+      "path": "vendor/cloudflare/web-perf/SKILL.md",
+      "stages": [
+        "operations"
+      ],
+      "roles": [
+        "ops"
+      ],
+      "when": [
+        "cloudflare",
+        "wrangler",
+        "workers",
+        "web",
+        "frontend"
+      ],
+      "why": "Cloudflare 官方 Web 性能审计：Core Web Vitals、Lighthouse 与真实用户指标。",
+      "author": "Cloudflare",
+      "repo": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/cloudflare/skills",
+      "source": "https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/web-perf/SKILL.md"
+    },
+    {
+      "id": "playwright/playwright-skill",
+      "name": "playwright-skill",
+      "sourceId": "playwright",
+      "path": "vendor/playwright/playwright-skill/SKILL.md",
+      "stages": [
+        "testing"
+      ],
+      "roles": [
+        "test_author"
+      ],
+      "when": [
+        "playwright",
+        "browser",
+        "frontend",
+        "web",
+        "react",
+        "vue",
+        "svelte",
+        "next",
+        "astro"
+      ],
+      "why": "面向真实浏览器的自动化：自检测试服务器、响应式检查、UX 验证、登录与链接检查。",
+      "author": "lackeyjb",
+      "repo": "lackeyjb/playwright-skill",
+      "commit": "dd47a6a023e249eb1b36e9e943eab89d0900865d",
+      "license": "MIT",
+      "homepage": "https://github.com/lackeyjb/playwright-skill",
+      "source": "https://github.com/lackeyjb/playwright-skill/blob/dd47a6a023e249eb1b36e9e943eab89d0900865d/skills/playwright-skill/SKILL.md"
+    }
+  ]
+}

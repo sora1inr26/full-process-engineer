@@ -1,0 +1,7 @@
+{
+  "name": "fpe-desktop",
+  "version": "1.4.0",
+  "private": true,
+  "description": "FPE desktop client",
+  "main": "main.cjs"
+}

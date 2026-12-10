@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+coverage/
+release/
+packaging/electron-build/
+
+# local data, secrets, and runtime state
+data/
+.tmp/
+logs/
+*.log
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.secret
+*secret*.json
+
+# packaged binaries
+packaging/*.exe
+packaging/*.dll
+packaging/*.asar
+packaging/*.zip
+
+# desktop screenshots that may contain local paths
+docs/assets/models-save.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
