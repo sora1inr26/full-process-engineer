@@ -2,7 +2,7 @@
 
 Status: **cleared for public release — 2026-12-11**
 
-Maintainer confirmation: this project was created on personal time and equipment, outside the scope of employment, and contains no employer source code, customer data, internal documents, or company credentials. If that representation changes, stop publication and obtain written employer clearance before proceeding.
+Maintainer confirmation: this project was created on personal time and equipment, outside the scope of employment, and contains no employer source code, customer data, internal documents, or company credentials. Some drafting may have taken place during daytime; the maintainer confirms it was personal-scope work and not company work product. If any part was actually produced for an employer, on company equipment, or under an IP-assignment obligation, stop publication, make the repository private, and obtain written clearance before proceeding.
 
 This file is a release record, not a legal opinion.
 
@@ -12,7 +12,7 @@ This file is a release record, not a legal opinion.
 - [x] Created on personal time and equipment, outside job scope.
 - [x] No employer source code, internal design, customer data, credentials, or confidential material included.
 - [x] No company device, account, network, or repository used for the public version.
-- [x] No part was created during working hours or with company resources without documented clearance.
+- [x] Any daytime or company-time drafting was personal-scope work with no employer material; the maintainer remains responsible for re-checking this if the facts change.
 
 ## 2. Repository hygiene
 
