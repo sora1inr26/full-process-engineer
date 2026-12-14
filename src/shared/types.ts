@@ -31,6 +31,10 @@ export interface Project {
   deployCommand: string;
   deployUrl: string;
   healthUrl: string;
+  /** Command that starts the local preview server inside the workspace. */
+  previewCommand: string;
+  /** Port the preview server listens on; null until configured. */
+  previewPort: number | null;
   workspacePath: string;
   maintenanceMode: MaintenanceMode;
   maintenanceStartDate: string | null;
@@ -377,4 +381,47 @@ export interface RunResult {
 
 export interface ArtifactResult {
   artifact: Artifact;
+}
+
+export type PreviewState = 'idle' | 'starting' | 'running' | 'stopped' | 'failed';
+
+export interface PreviewStatus {
+  projectId: string;
+  configured: boolean;
+  command: string;
+  port: number | null;
+  state: PreviewState;
+  url: string | null;
+  startedAt: string | null;
+  error: string | null;
+  logs: string[];
+}
+
+export type ChatAuthor = 'user' | 'assistant' | 'system';
+
+export type ChatQuestionKind = 'text' | 'choice' | 'confirm';
+
+export interface ChatQuestion {
+  id: string;
+  text: string;
+  kind: ChatQuestionKind;
+  options?: string[];
+  why?: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  projectId: string;
+  author: ChatAuthor;
+  content: string;
+  questions: ChatQuestion[];
+  runId: string | null;
+  createdAt: ISO;
+}
+
+export interface ChatThread {
+  projectId: string;
+  messages: ChatMessage[];
+  pendingRun: Run | null;
+  canPromote: boolean;
 }

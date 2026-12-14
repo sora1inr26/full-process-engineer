@@ -84,6 +84,8 @@ export function enqueueTask(input: EnqueueInput) {
     opsRequestId: input.opsRequestId,
     opsQuestion: input.opsQuestion,
     allowSecrets: input.allowSecrets,
+    chatHistory: input.chatHistory,
+    chatMessage: input.chatMessage,
   };
   const context = collectContext(options);
   const prompt = buildPrompt(input.task, context);
@@ -94,7 +96,7 @@ export function enqueueTask(input: EnqueueInput) {
   };
   const run = insertRun({
     projectId: project.id,
-    stage: stageForTask(input.task),
+    stage: input.task === 'chat' ? project.currentStage : stageForTask(input.task),
     step: input.task,
     modelRole: role,
     provider: route.provider,
@@ -138,6 +140,8 @@ export function stageForTask(task: AiTask) {
     case 'ops_advice':
     case 'retro':
       return 'operations' as const;
+    case 'chat':
+      return 'requirements' as const;
   }
 }
 
@@ -147,6 +151,20 @@ function readMetadata(runId: string): RunMetadata | null {
   const metadata = run.metadata as Partial<RunMetadata>;
   if (!metadata.system || !metadata.options || !metadata.task) return null;
   return metadata as RunMetadata;
+}
+
+function chatMessages(metadata: RunMetadata) {
+  const history = (metadata.options.chatHistory ?? []).slice(-12);
+  const turns = history.map((turn) => ({
+    role: (turn.author === 'user' ? 'user' : 'assistant') as 'user' | 'assistant',
+    content: turn.content,
+  }));
+  const latest = metadata.options.chatMessage?.trim();
+  return [
+    { role: 'system' as const, content: metadata.system },
+    ...turns,
+    ...(latest ? [{ role: 'user' as const, content: latest }] : []),
+  ];
 }
 
 async function processRun(runId: string) {
@@ -172,6 +190,7 @@ async function processRun(runId: string) {
       apiKey: route.apiKey,
       baseUrl: route.baseUrl,
       context,
+      ...(metadata.task === 'chat' ? { messages: chatMessages(metadata) } : {}),
     });
     const handlers = await import('./handlers');
     const handled = await handlers.handleRun({

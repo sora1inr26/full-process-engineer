@@ -70,3 +70,55 @@ export function parseOpsTasks(markdown: string): { title: string; detail: string
 export function stripFence(text: string): string {
   return text.trim().replace(/^\x60\x60\x60(?:\w+)?\s*/i, '').replace(/\s*\x60\x60\x60$/i, '').trim();
 }
+
+const chatQuestionSchema = z.object({
+  id: z.string().max(40).optional(),
+  text: z.string().min(1).max(300),
+  kind: z.enum(['text', 'choice', 'confirm']).default('text'),
+  options: z.array(z.string().min(1).max(120)).max(6).optional(),
+  why: z.string().max(300).optional(),
+});
+
+export const chatReplySchema = z.object({
+  reply: z.string().max(8000).default(''),
+  questions: z.array(chatQuestionSchema).max(5).optional(),
+});
+
+export interface ParsedChatReply {
+  reply: string;
+  questions: Array<{
+    id: string;
+    text: string;
+    kind: 'text' | 'choice' | 'confirm';
+    options?: string[];
+    why?: string;
+  }>;
+}
+
+/**
+ * Chat replies are usually prose; a structured question set is opt-in. Anything that is not a
+ * JSON object falls back to plain text, so a malformed envelope never loses the model's answer.
+ */
+export function parseChatReply(text: string): ParsedChatReply {
+  const trimmed = text.trim();
+  const looksStructured = trimmed.startsWith('{') || /^\x60\x60\x60|^~~~/.test(trimmed);
+  if (looksStructured) {
+    try {
+      const parsed = chatReplySchema.parse(parseJsonObject(trimmed));
+      const reply = parsed.reply.trim() || stripFence(trimmed);
+      const questions = (parsed.questions ?? []).map((question, index) => ({
+        id: question.id ?? 'q' + (index + 1),
+        text: question.text.trim(),
+        kind: question.kind,
+        ...(question.kind === 'choice' && question.options && question.options.length > 0
+          ? { options: question.options }
+          : {}),
+        ...(question.why ? { why: question.why } : {}),
+      }));
+      return { reply, questions };
+    } catch {
+      return { reply: stripFence(trimmed), questions: [] };
+    }
+  }
+  return { reply: trimmed, questions: [] };
+}

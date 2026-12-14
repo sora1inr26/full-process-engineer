@@ -30,7 +30,10 @@ interface SkillEntry {
   roles: ModelRole[];
   when?: string[];
   why: string;
+  briefChars?: number;
 }
+
+const DEFAULT_BRIEF_CHARS = 2800;
 
 interface Manifest {
   version: string;
@@ -84,10 +87,12 @@ function projectMatches(skill: SkillEntry, project?: Project): boolean {
   return skill.when.some((tag) => haystack.includes(tag.toLowerCase()));
 }
 
-export function skillBrief(id: string, maxChars = 2800): string {
+export function skillBrief(id: string, maxChars?: number): string {
+  const entry = manifest().skills.find((skill) => skill.id === id);
+  const limit = maxChars ?? entry?.briefChars ?? DEFAULT_BRIEF_CHARS;
   const text = loadAll().get(id) ?? '';
-  if (text.length <= maxChars) return text;
-  return text.slice(0, maxChars) + '\n\n[技能文本已截断]';
+  if (text.length <= limit) return text;
+  return text.slice(0, limit) + '\n\n[技能文本已截断]';
 }
 
 export function buildSkillContext(role: ModelRole, project?: Project): string {

@@ -155,6 +155,7 @@ interface TaskSpec {
   includeOps?: boolean;
   includeAssets?: boolean;
   includeReminders?: boolean;
+  includeChat?: boolean;
 }
 
 const specs: Record<AiTask, TaskSpec> = {
@@ -369,6 +370,23 @@ const specs: Record<AiTask, TaskSpec> = {
       'deployment_report',
     ],
   },
+  chat: {
+    role: 'chat_assistant',
+    objective: '在项目语境里与用户多轮对话：先把模糊想法问清楚，再给出可执行、可取舍的建议。',
+    instructions: [
+      '先判断信息是否足够。目标、约束、现状、成功标准、不做什么，缺哪项就问哪项，最多问 4 个。',
+      '问题要能被一句话回答，或给出可选项。不要问「你想要什么」这类空泛问题；每个问题说明为什么问。',
+      '信息足够时，给出结论、理由、可选方案与取舍、下一步。不替用户做决定，不输出代码，除非用户明确要求。',
+      '不要复述用户说过的话，不要寒暄，不要一次倾倒长清单。正文控制在 400 个汉字以内。',
+      '只引用项目事实。不确定的写成待确认项，不要编造成事实。',
+    ].join('\n'),
+    output: [
+      '需要提问时，只输出下面这个 JSON（不要附带其他文字）：',
+      '{"reply":"一句话说明你在确认什么","questions":[{"id":"q1","text":"问题","kind":"choice","options":["选项A","选项B"],"why":"为什么问"}]}',
+      'kind 取 text（自由回答）、choice（从 options 里选）或 confirm（是/否）。不需要提问时，直接输出 Markdown 正文。',
+    ].join('\n'),
+    includeChat: true,
+  },
 };
 
 export function buildPrompt(task: AiTask, ctx: PromptContext): { system: string; user: string } {
@@ -480,8 +498,12 @@ export function buildPrompt(task: AiTask, ctx: PromptContext): { system: string;
   const skills = buildSkillContext(spec.role, ctx.project);
   if (skills) sections.push(skills);
 
-  const user = clip(sections.join('\n\n---\n\n'), config.maxPromptChars);
-  return { system: system, user: user };
+  const body = clip(sections.join('\n\n---\n\n'), config.maxPromptChars);
+  if (spec.includeChat) {
+    // The transcript is sent as real chat messages, so the system prompt stays the context only.
+    return { system: system + '\n\n---\n\n' + body, user: ctx.chatMessage ?? '（继续）' };
+  }
+  return { system: system, user: body };
 }
 
 export function taskRole(task: AiTask): ModelRole {

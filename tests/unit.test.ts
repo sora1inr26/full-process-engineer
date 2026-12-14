@@ -30,11 +30,12 @@ describe('permissions', () => {
 describe('curated skill matrix', () => {
   it('loads multiple licensed sources and pins a version', () => {
     const catalog = skillCatalog();
-    expect(catalog.length).toBeGreaterThanOrEqual(25);
-    expect(new Set(catalog.map((skill) => skill.sourceId)).size).toBe(6);
+    expect(catalog.length).toBeGreaterThanOrEqual(26);
+    expect(new Set(catalog.map((skill) => skill.sourceId)).size).toBe(7);
     expect(catalog.some((skill) => skill.id === 'microsoft/azure-deploy')).toBe(true);
     expect(catalog.some((skill) => skill.id === 'playwright/playwright-skill')).toBe(true);
-    expect(skillVersion()).toBe('2026-11-30.1');
+    expect(catalog.some((skill) => skill.id === 'apple-design/apple-design')).toBe(true);
+    expect(skillVersion()).toBe('2026-12-14.1');
   });
 
   it('activates platform skills only for matching projects', () => {
@@ -57,6 +58,28 @@ describe('curated skill matrix', () => {
       deployCommand: '',
     });
     expect(withoutAzure).not.toContain('microsoft/azure-deploy');
+  });
+
+  it('injects the Apple design brief only for interface projects', () => {
+    const webProject = {
+      name: 'Brand site',
+      client: '',
+      description: 'Marketing site revamp',
+      techStack: 'React, Electron, Vite',
+    } as Project;
+    const withDesign = buildSkillContext('coder', webProject);
+    expect(withDesign).toContain('apple-design/apple-design');
+    expect(withDesign).toContain('4.5:1');
+    expect(withDesign).toContain('Improvement mode');
+
+    const backend = buildSkillContext('coder', {
+      ...webProject,
+      name: 'Batch importer',
+      description: 'Nightly CSV ingest into SQLite',
+      techStack: 'Node.js, SQLite',
+    });
+    expect(backend).not.toContain('apple-design/apple-design');
+    expect(buildSkillContext('deployer', webProject)).not.toContain('apple-design/apple-design');
   });
 });
 

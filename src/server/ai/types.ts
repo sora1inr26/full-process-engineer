@@ -28,7 +28,13 @@ export type AiTask =
   | 'ops_plan'
   | 'ops_advice'
   | 'change_analysis'
-  | 'retro';
+  | 'retro'
+  | 'chat';
+
+export interface ChatTurn {
+  author: 'user' | 'assistant' | 'system';
+  content: string;
+}
 
 export interface PromptContext {
   project: Project;
@@ -47,6 +53,8 @@ export interface PromptContext {
   opsQuestion?: string;
   allowSecrets?: boolean;
   notes?: string;
+  chatHistory?: ChatTurn[];
+  chatMessage?: string;
 }
 
 export interface CompletionRequest {
@@ -58,6 +66,7 @@ export interface CompletionRequest {
   apiKey: string;
   baseUrl: string;
   context: PromptContext;
+  messages?: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
 }
 
 export interface CompletionResult {

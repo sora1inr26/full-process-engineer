@@ -29,7 +29,7 @@ export const config = {
   maxOpsDocumentBytes: 5 * 1024 * 1024,
   maxPromptChars: 90_000,
   maxWorkspaceFileBytes: 400_000,
-  version: '1.4.0',
+  version: '1.7.0',
 };
 
 export function ensureProjectDirs(projectId: string) {

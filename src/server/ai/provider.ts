@@ -51,6 +51,12 @@ export async function complete(
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 240_000);
+  const messages = request.messages?.length
+    ? request.messages
+    : [
+        { role: 'system' as const, content: request.system },
+        { role: 'user' as const, content: request.user },
+      ];
   try {
     const response = await fetch(completionUrl(route.baseUrl), {
       method: 'POST',
@@ -63,10 +69,7 @@ export async function complete(
         temperature: request.temperature,
         max_tokens: 8000,
         stream: false,
-        messages: [
-          { role: 'system', content: request.system },
-          { role: 'user', content: request.user },
-        ],
+        messages,
       }),
       signal: controller.signal,
     });

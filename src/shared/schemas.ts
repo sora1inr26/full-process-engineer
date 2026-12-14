@@ -12,6 +12,8 @@ export const createProjectSchema = z.object({
   deployCommand: trimmed(500).default(''),
   deployUrl: trimmed(500).default(''),
   healthUrl: trimmed(500).default(''),
+  previewCommand: trimmed(300).default(''),
+  previewPort: z.number().int().min(1024).max(65535).nullable().optional(),
 });
 
 export const updateProjectSchema = createProjectSchema.partial().extend({
@@ -224,3 +226,14 @@ export type UpdateSettingsInput = z.infer<typeof updateSettingsSchema>;
 export type ProjectModelSettingsInput = z.infer<typeof projectModelSettingsSchema>;
 export type CreateLessonInput = z.infer<typeof createLessonSchema>;
 export type WorkspaceFileInput = z.infer<typeof workspaceFileSchema>;
+
+export const chatMessageSchema = z.object({
+  message: z.string().trim().min(1, '请先写点什么再发送').max(8000),
+});
+
+export const chatPromoteSchema = z.object({
+  summary: z.string().trim().max(20000).optional(),
+});
+
+export type ChatMessageInput = z.infer<typeof chatMessageSchema>;
+export type ChatPromoteInput = z.infer<typeof chatPromoteSchema>;

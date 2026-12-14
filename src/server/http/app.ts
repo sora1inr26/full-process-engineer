@@ -15,6 +15,8 @@ import {
 import {
   changeRequestSchema,
   changeReviewSchema,
+  chatMessageSchema,
+  chatPromoteSchema,
   deploymentExecuteSchema,
   deploymentVerifySchema,
   generateCodeSchema,
@@ -57,6 +59,13 @@ import {
   reopenRequirements,
   reviewRequirements,
 } from '../features/requirements';
+import {
+  chatThread,
+  clearChat,
+  promoteChatToRequirements,
+  sendChatMessage,
+} from '../features/chat';
+import { readPreview, startProjectPreview, stopProjectPreview } from '../features/preview';
 import {
   generateCode,
   generateDevelopmentPlan,
@@ -528,6 +537,34 @@ app.get('/api/knowledge', (c) => c.json(knowledge(c.req.query('q') ?? '')));
 app.post('/api/knowledge', async (c) => c.json(createLesson(c.var.role, await jsonBody(c)), 201));
 app.post('/api/projects/:id/retro', (c) =>
   c.json(generateRetro(c.var.role, c.req.param('id'))),
+);
+
+// Local preview: start the project's own dev server and watch it come up.
+app.get('/api/projects/:id/preview', (c) => c.json(readPreview(c.req.param('id'))));
+app.post('/api/projects/:id/preview/start', (c) =>
+  c.json(startProjectPreview(c.var.role, c.req.param('id'))),
+);
+app.post('/api/projects/:id/preview/stop', (c) =>
+  c.json(stopProjectPreview(c.var.role, c.req.param('id'))),
+);
+
+// Project chat: multi-turn dialogue where the model may ask back before proposing anything.
+app.get('/api/projects/:id/chat', (c) => c.json(chatThread(c.var.role, c.req.param('id'))));
+app.post('/api/projects/:id/chat', async (c) =>
+  c.json(
+    sendChatMessage(c.var.role, c.req.param('id'), chatMessageSchema.parse(await jsonBody(c))),
+    201,
+  ),
+);
+app.delete('/api/projects/:id/chat', (c) => c.json(clearChat(c.var.role, c.req.param('id'))));
+app.post('/api/projects/:id/chat/promote', async (c) =>
+  c.json(
+    promoteChatToRequirements(
+      c.var.role,
+      c.req.param('id'),
+      chatPromoteSchema.parse(await optionalJson(c)),
+    ),
+  ),
 );
 
 // Workspace

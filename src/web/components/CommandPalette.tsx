@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { BookOpen, Boxes, Compass, Search, Settings, Workflow } from 'lucide-react';
 import type { ProjectSummary } from '../../shared/types';
 import { phaseMeta, relativeTime } from '../lib/format';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface Props {
   open: boolean;
@@ -21,6 +22,8 @@ export function CommandPalette({ open, onClose, projects }: Props) {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(open, dialogRef, 'first');
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +60,15 @@ export function CommandPalette({ open, onClose, projects }: Props) {
 
   return (
     <div className="command-backdrop" onMouseDown={onClose}>
-      <div className="command-palette" onMouseDown={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label="命令面板">
+      <div
+        ref={dialogRef}
+        className="command-palette"
+        onMouseDown={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="命令面板"
+        tabIndex={-1}
+      >
         <div className="command-search">
           <Search size={18} />
           <input

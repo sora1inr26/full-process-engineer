@@ -12,6 +12,13 @@ FPE 的模型提示词会按阶段与角色注入以下公开技能。技能文�
 | microsoft/skills | Microsoft Azure | MIT | skills/vendor/microsoft/LICENSE | 47eb3888eb42aef074fcb617931bf6e5934e45d9 |
 | cloudflare/skills | Cloudflare | Apache-2.0 | skills/vendor/cloudflare/LICENSE | ff191de7d903788eceaf516a514ae7d3b56b924a |
 | lackeyjb/playwright-skill | lackeyjb | MIT | skills/vendor/playwright/LICENSE | dd47a6a023e249eb1b36e9e943eab89d0900865d |
+| dickwu/apple-design-skill | Peilin Wu | MIT | skills/vendor/apple-design/LICENSE | 244c4464ceac61de5aedbf5e406fe4734bade999 |
+
+## Apple Design Skill 的范围
+
+dickwu/apple-design-skill 的 MIT 许可证覆盖它自己的审查方法、检查项、参考文件与示例样式表。仓库里的 `references/hig/` 是 Apple Human Interface Guidelines 页面正文，版权属于 Apple，MIT 不覆盖，也不随本项目分发。
+
+FPE 复制的范围：`SKILL.md`、`NOTICE.md`、`references/` 下的精选参考文件、`references/hig/liquid-glass.md`、`assets/apple-style.css`、`assets/exemplo.html`。FPE 另外写了 `BRIEF.md` 作为提示词摘要，文中声明它是 FPE 摘要而非上游原文，并要求模型引用时写成「页面名 + 复述」。
 
 ## 排除的来源
 
@@ -42,7 +49,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-同一 MIT 文本也适用于 obra/superpowers、microsoft/skills 与 lackeyjb/playwright-skill，具体版权行以各 vendor 目录下的 LICENSE 为准。
+同一 MIT 文本也适用于 obra/superpowers、microsoft/skills、lackeyjb/playwright-skill 与 dickwu/apple-design-skill（其版权行为 Copyright (c) 2026 Peilin Wu），具体版权行以各 vendor 目录下的 LICENSE 为准。
 
 ## Apache License 2.0
 

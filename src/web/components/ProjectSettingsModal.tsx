@@ -25,6 +25,8 @@ export function ProjectSettingsModal({
     deployCommand: project.deployCommand,
     deployUrl: project.deployUrl,
     healthUrl: project.healthUrl,
+    previewCommand: project.previewCommand,
+    previewPort: project.previewPort === null ? '' : String(project.previewPort),
   });
   const [saving, setSaving] = useState(false);
 
@@ -38,6 +40,8 @@ export function ProjectSettingsModal({
       deployCommand: project.deployCommand,
       deployUrl: project.deployUrl,
       healthUrl: project.healthUrl,
+      previewCommand: project.previewCommand,
+      previewPort: project.previewPort === null ? '' : String(project.previewPort),
     });
   }, [project.id, project.name, project.client, project.description, project.techStack, project.testCommand, project.deployCommand, project.deployUrl, project.healthUrl]);
 
@@ -54,7 +58,10 @@ export function ProjectSettingsModal({
     try {
       await api('/projects/' + project.id, {
         method: 'PATCH',
-        body: form,
+        body: {
+          ...form,
+          previewPort: form.previewPort.trim() ? Number(form.previewPort) : null,
+        },
       });
       notify('项目设置已保存', 'success');
       await onSaved();
@@ -110,6 +117,23 @@ export function ProjectSettingsModal({
       <Field label="部署地址">
         <Input value={form.deployUrl} onChange={(event) => update('deployUrl', event.target.value)} />
       </Field>
+      <div className="form-grid">
+        <Field label="预览命令" hint="在开发页「预览」面板里执行，例如 npm run dev">
+          <Input
+            value={form.previewCommand}
+            onChange={(event) => update('previewCommand', event.target.value)}
+            placeholder="npm run dev"
+          />
+        </Field>
+        <Field label="预览端口" hint="命令实际监听的端口，例如 5173">
+          <Input
+            value={form.previewPort}
+            onChange={(event) => update('previewPort', event.target.value)}
+            inputMode="numeric"
+            placeholder="5173"
+          />
+        </Field>
+      </div>
     </Modal>
   );
 }

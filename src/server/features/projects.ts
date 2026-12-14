@@ -116,6 +116,8 @@ export function createProject(role: Role, body: unknown) {
     deployCommand: input.deployCommand,
     deployUrl: input.deployUrl,
     healthUrl: input.healthUrl,
+    previewCommand: input.previewCommand,
+    previewPort: input.previewPort ?? null,
     workspacePath: dirs.workspace,
   });
   logEvent({

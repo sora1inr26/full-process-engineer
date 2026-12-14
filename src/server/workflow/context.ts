@@ -53,5 +53,7 @@ export function collectContext(options: WorkflowOptions): PromptContext {
     opsReminders: listOpsReminders(project.id),
     opsQuestion: options.opsQuestion,
     allowSecrets: options.allowSecrets ?? false,
+    chatHistory: options.chatHistory,
+    chatMessage: options.chatMessage,
   };
 }

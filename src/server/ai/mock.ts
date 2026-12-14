@@ -1145,6 +1145,55 @@ function buildRetro(ctx: PromptContext): string {
   );
 }
 
+function buildChat(ctx: PromptContext): string {
+  const userTurns = (ctx.chatHistory ?? []).filter((turn) => turn.author === 'user').length;
+  if (userTurns === 0) {
+    return JSON.stringify(
+      {
+        reply: '我先确认三件事，再给方案，避免建在错误的前提上。',
+        questions: [
+          {
+            id: 'q1',
+            text: '这个功能主要给谁用？',
+            kind: 'choice',
+            options: ['内部工程师', '外部客户', '两者都有'],
+            why: '决定信息层级与权限边界',
+          },
+          {
+            id: 'q2',
+            text: '是否必须离线可用？',
+            kind: 'confirm',
+            why: '决定存储与同步方案',
+          },
+          {
+            id: 'q3',
+            text: '第一版最晚什么时候要看到？',
+            kind: 'text',
+            why: '决定先做垂直切片还是先铺面',
+          },
+        ],
+      },
+      null,
+      2,
+    );
+  }
+  return [
+    '## 结论',
+    '按目前信息，先做一个可验证的最小闭环，再逐步扩。',
+    '',
+    '## 理由',
+    '- 项目「' + ctx.project.name + '」当前在 ' + ctx.project.currentStage + ' 阶段，改动成本最低的是先固化入口与数据结构。',
+    '- 没确认的约束写成开放问题，先不要靠猜实现。',
+    '',
+    '## 可选方案',
+    '1. 先做只读视图，验证信息结构是否站得住。',
+    '2. 直接做写入闭环，但需要先定权限与失败回退。',
+    '',
+    '## 下一步',
+    '- 把上面的取舍写进需求补充，再触发 M1 生成规格。',
+  ].join('\n');
+}
+
 export function buildMockResponse(task: AiTask, ctx: PromptContext): string {
   switch (task) {
     case 'requirements_spec':
@@ -1181,5 +1230,7 @@ export function buildMockResponse(task: AiTask, ctx: PromptContext): string {
       return buildChangeAnalysis(ctx);
     case 'retro':
       return buildRetro(ctx);
+    case 'chat':
+      return buildChat(ctx);
   }
 }

@@ -170,6 +170,11 @@ export const MODEL_ROLE_META = {
     description: '提炼可复用的工程经验，反哺后续项目。',
     skills: ['mattpocock/retro'],
   },
+  chat_assistant: {
+    label: '对话助手',
+    description: '在项目语境里多轮对话：先问清意图与约束，再给方案，不替人做决定。',
+    skills: ['superpowers/brainstorming', 'mattpocock/to-spec'],
+  },
 } as const;
 
 export type ModelRole = keyof typeof MODEL_ROLE_META;

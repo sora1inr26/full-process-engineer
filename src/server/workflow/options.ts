@@ -9,4 +9,6 @@ export interface WorkflowOptions {
   opsRequestId?: string;
   opsQuestion?: string;
   allowSecrets?: boolean;
+  chatHistory?: Array<{ author: 'user' | 'assistant' | 'system'; content: string }>;
+  chatMessage?: string;
 }

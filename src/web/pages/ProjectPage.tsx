@@ -7,8 +7,10 @@ import {
   CheckCircle2,
   ExternalLink,
   BookOpen,
+  FolderOpen,
   GitBranch,
   History,
+  MessageSquare,
   MoreHorizontal,
   Settings2,
   SlidersHorizontal,
@@ -28,15 +30,19 @@ import { DeploymentView } from '../views/DeploymentView';
 import { OperationsView } from '../views/OperationsView';
 import { ChangesView } from '../views/ChangesView';
 import { ModelsView } from '../views/ModelsView';
+import { ChatView } from '../views/ChatView';
+import { MaterialsView } from '../views/MaterialsView';
 import { ActivityView } from '../views/ActivityView';
 import { ProjectSettingsModal } from '../components/ProjectSettingsModal';
 import { nextStep } from '../lib/nextStep';
 import { DeleteProjectModal } from '../components/DeleteProjectModal';
 
-type ExtraTab = 'changes' | 'models' | 'activity';
+type ExtraTab = 'chat' | 'materials' | 'changes' | 'models' | 'activity';
 type Tab = Stage | ExtraTab;
 
 const extraTabs: Array<{ key: ExtraTab; label: string; icon: React.ReactNode }> = [
+  { key: 'chat', label: '对话', icon: <MessageSquare size={14} /> },
+  { key: 'materials', label: '材料', icon: <FolderOpen size={14} /> },
   { key: 'changes', label: '需求变更', icon: <GitBranch size={14} /> },
   { key: 'models', label: '项目模型', icon: <SlidersHorizontal size={14} /> },
   { key: 'activity', label: '活动记录', icon: <History size={14} /> },
@@ -65,7 +71,7 @@ export function ProjectPage() {
 
   const project = data.project;
   const rawTab = searchParams.get('tab') as Tab | null;
-  const activeTab: Tab = rawTab && (STAGES.includes(rawTab as Stage) || rawTab === 'changes' || rawTab === 'models' || rawTab === 'activity')
+  const activeTab: Tab = rawTab && (STAGES.includes(rawTab as Stage) || rawTab === 'chat' || rawTab === 'materials' || rawTab === 'changes' || rawTab === 'models' || rawTab === 'activity')
     ? rawTab
     : 'requirements';
 
@@ -157,14 +163,15 @@ export function ProjectPage() {
         </div>
       </header>
 
-      <Pipeline project={project} active={activeTab === 'changes' || activeTab === 'models' || activeTab === 'activity' ? project.currentStage : activeTab} onSelect={(stage) => setTab(stage)} />
+      <Pipeline project={project} active={STAGES.includes(activeTab as Stage) ? (activeTab as Stage) : project.currentStage} onSelect={(stage) => setTab(stage)} />
 
-      <nav className="project-subnav">
+      <nav className="project-subnav" aria-label="项目页签">
         {extraTabs.map((tab) => (
           <button
             key={tab.key}
             className={cn('subnav-item', activeTab === tab.key && 'active')}
             onClick={() => setTab(tab.key)}
+            aria-current={activeTab === tab.key ? 'page' : undefined}
           >
             {tab.icon} {tab.label}
             {tab.key === 'changes' && data.changeRequests.some((change) => change.status === 'in_review') ? (
@@ -203,6 +210,16 @@ export function ProjectPage() {
       />
 
       <div className="project-content">
+        {activeTab === 'chat' ? (
+          <ChatView
+            projectId={projectId}
+            projectName={project.name}
+            notify={notify}
+            onPromoted={() => setTab('requirements')}
+            onOpenMaterials={() => setTab('materials')}
+          />
+        ) : null}
+        {activeTab === 'materials' ? <MaterialsView detail={data} projectId={projectId} reload={reload} notify={notify} /> : null}
         {activeTab === 'requirements' ? <RequirementsView detail={data} reload={reload} notify={notify} projectId={projectId} busy={busy} /> : null}
         {activeTab === 'development' ? <DevelopmentView detail={data} reload={reload} notify={notify} projectId={projectId} busy={busy} /> : null}
         {activeTab === 'testing' ? <TestingView detail={data} reload={reload} notify={notify} projectId={projectId} busy={busy} /> : null}

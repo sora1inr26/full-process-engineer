@@ -79,7 +79,7 @@ button, input, textarea, select { font-size: 13.5px; }
   color: var(--muted); border: 0;
 }
 .nav-link:hover { background: #171b1f; color: var(--text); }
-.nav-link.active { background: #1b211b; color: var(--accent); border: 0; }
+.nav-link.active { background: #191e23; color: var(--text); border: 0; }
 .sidebar-section { border-top: 1px solid var(--line-soft); padding-top: 12px; }
 .sidebar-label { padding: 0 8px 6px; font-size: 9.5px; letter-spacing: 0.08em; }
 .project-link { padding: 7px 8px; border-radius: 6px; gap: 8px; }
@@ -140,7 +140,7 @@ button, input, textarea, select { font-size: 13.5px; }
 .connection-pill i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
 .role-picker { height: 31px; padding: 0 8px; border-radius: 6px; font-size: 11px; background: #15191d; }
 .role-picker select { font-size: 12px; }
-.page { padding: 20px 24px 40px; max-width: 1840px; width: 100%; margin: 0 auto; }
+.page { --page-pad-top: 20px; padding: var(--page-pad-top) 24px 40px; max-width: 1840px; width: 100%; margin: 0 auto; }
 
 /* ---------- common controls ---------- */
 .btn { min-height: 33px; padding: 7px 11px; font-size: 13px; border-radius: 6px; border-color: var(--line-strong); background: #1a1f24; }
@@ -271,11 +271,12 @@ button, input, textarea, select { font-size: 13.5px; }
 .pipeline-label { font-size: 11.5px; }
 .pipeline-phase { font-size: 9px; max-width: 88px; }
 .project-subnav {
-  position: sticky; top: 58px; z-index: 18;
-  margin: 8px -4px 14px; padding: 5px 4px;
-  background: rgba(11, 13, 15, 0.96);
+  position: sticky;
+  top: calc(-1 * var(--page-pad-top, 0px)); z-index: 18;
+  margin: 0 0 14px; padding: 8px 0;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(10px);
+  backdrop-filter: none;
 }
 .subnav-item { min-height: 30px; font-size: 11.5px; padding: 5px 8px; border-radius: 5px; }
 .subnav-meta { font-size: 9.5px; }
@@ -536,7 +537,7 @@ button, input, textarea, select { font-size: 13.5px; }
   .command-trigger { width: 34px; padding: 0 8px; }
   .command-trigger span, .command-trigger kbd { display: none; }
   .connection-pill { display: none; }
-  .page { padding: 18px 14px 40px; }
+  .page { --page-pad-top: 18px; padding: var(--page-pad-top) 14px 40px; }
   .workspace-header { align-items: flex-start; flex-direction: column; gap: 10px; }
   .workspace-header-actions { width: 100%; }
   .workspace-header-actions .btn { flex: 1; }
@@ -572,7 +573,7 @@ button, input, textarea, select { font-size: 13.5px; }
   .workspace-stats { grid-template-columns: 1fr; }
   .workspace-stat { min-height: 56px; }
   .workspace-header h1 { font-size: 22px; }
-  .project-subnav { top: 58px; overflow-x: auto; }
+  .project-subnav { overflow-x: auto; }
   .stage-banner { padding: 11px; }
   .stage-banner h2 { font-size: 16px; }
   .pipeline-copy { display: none; }
@@ -722,7 +723,7 @@ button, input, textarea, select { font-size: 14.5px; }
 .role-picker { height: 34px; font-size: 12.5px; }
 .role-picker select { font-size: 13px; }
 
-.page { padding: 24px 28px 44px; }
+.page { --page-pad-top: 24px; padding: var(--page-pad-top) 28px 44px; }
 .btn { min-height: 37px; font-size: 14px; padding: 8px 13px; }
 .btn-sm { min-height: 32px; font-size: 13px; }
 .btn-lg { min-height: 42px; font-size: 14.5px; }
@@ -878,7 +879,7 @@ button, input, textarea, select { font-size: 14.5px; }
   .role-picker { height: 38px; font-size: 14px; }
   .role-picker select { font-size: 14.5px; }
 
-  .page { padding: 26px 28px 48px; }
+  .page { --page-pad-top: 26px; padding: var(--page-pad-top) 28px 48px; }
   .btn { min-height: 42px; font-size: 15.5px; padding: 9px 15px; }
   .btn-sm { min-height: 36px; font-size: 14.5px; }
   .btn-lg { min-height: 46px; font-size: 16px; }
@@ -935,7 +936,6 @@ button, input, textarea, select { font-size: 14.5px; }
   .project-heading > p { font-size: 15.5px; }
   .subnav-item { min-height: 38px; font-size: 15px; }
   .subnav-meta { font-size: 12px; }
-  .project-subnav { top: 64px; }
   .pipeline-label { font-size: 14.5px; }
   .pipeline-phase { font-size: 12.5px; }
   .stage-banner h2 { font-size: 23px; }
@@ -1035,7 +1035,7 @@ button, input, textarea, select { font-size: 14.5px; }
   .role-picker > span { display: none; }
   .role-picker { padding: 0 7px; }
   .role-picker select { max-width: 96px; }
-  .page { padding: 18px 13px 36px; }
+  .page { --page-pad-top: 18px; padding: var(--page-pad-top) 13px 36px; }
   .workspace-header h1, .project-heading h1, .settings-hero h1, .knowledge-hero h1, .guide-hero h1 { font-size: 30px; }
   .workspace-header p, .project-heading > p { font-size: 15px; }
   .workspace-header-actions { flex-wrap: wrap; }
@@ -1057,7 +1057,7 @@ button, input, textarea, select { font-size: 14.5px; }
   .workspace-stat-icon { width: 36px; height: 36px; }
   .pipeline-board { grid-template-columns: 1fr; }
   .pipeline-board-stage:last-child { grid-column: auto; }
-  .page { padding: 16px 11px 32px; }
+  .page { --page-pad-top: 16px; padding: var(--page-pad-top) 11px 32px; }
 }
 
 @media (pointer: coarse) {
@@ -1083,5 +1083,144 @@ html[data-runtime="web"] .guide-page { max-width: none; }
   .global-model-actions { grid-column: 1 / -1; }
 }
 
+/* ---------- Apple HIG floor: metadata never drops below 11px ---------- */
+.brand-copy span,
+.sidebar-label,
+.local-pill,
+.sidebar-foot p,
+.project-link-copy span,
+.kicker,
+.eyebrow,
+.badge,
+.field-hint,
+.project-table-head,
+.project-table-title > span,
+.project-table-date,
+.project-progress em,
+.activity-item span,
+.artifact-meta,
+.artifact-kind,
+.reader-toc-head,
+.reader-toc-item > span,
+.reader-facts span,
+.reader-section-size,
+.reader-scale-controls,
+.skill-author,
+.skill-chars,
+.skill-when span,
+.skill-why,
+.guide-role-row,
+.guide-role-row > span:first-child,
+.guide-role-head,
+.subnav-meta,
+.stage-banner .kicker,
+.process-node small,
+.command-label,
+.command-copy small,
+.command-foot,
+.command-trigger kbd,
+.maintenance-copy > span,
+.project-running { font-size: 11px; }
+
+/* Keyboard hint chips are labels too. */
+.command-search kbd,
+.statusbar kbd { font-size: 10.5px; }
+
+/* Icon-only controls keep a 44px hit area on touch, which the skin does not cover. */
+@media (pointer: coarse) {
+  .icon-btn, .btn-icon { width: 44px; height: 44px; }
+  .project-link { min-height: 44px; }
+}
+
 /* Keep per-model actions on their own row so both save and test remain visible. */
 .global-model-actions { grid-column: 1 / -1; justify-self: start; margin-top: 2px; }
+
+/* Topbar never wraps: labels stay on one line and the search field gives up width first. */
+.topbar { flex-wrap: nowrap; }
+.topbar-crumb { flex: 0 0 auto; }
+.topbar-actions { flex: 0 0 auto; }
+.topbar-actions > * { flex: 0 0 auto; white-space: nowrap; }
+.topbar-web, .connection-pill, .web-runtime-pill, .role-picker, .role-picker span, .role-picker select { white-space: nowrap; }
+.role-picker select { max-width: 9rem; text-overflow: ellipsis; }
+.command-trigger { flex: 1 1 auto; min-width: 120px; }
+
+/* ---------- Text inset pass: no label sits closer than 4px to its edge ---------- */
+/* Pills, badges and chips: the tightest offenders before this pass were 2px vertical. */
+.badge { padding: 4px 9px; border-radius: 6px; letter-spacing: 0.01em; }
+.local-pill { padding: 4px 9px; }
+.connection-pill { padding: 5px 9px; }
+.web-runtime-pill { padding: 0 12px; }
+.role-picker { padding: 0 10px; }
+.skill-when span { padding: 3px 8px; border-radius: 6px; }
+.command-trigger kbd,
+.command-search kbd,
+.statusbar kbd { padding: 2px 5px; }
+
+/* Buttons: one more step of breathing room, keeping the height rhythm. */
+.btn { padding: 8px 14px; }
+.btn-sm { padding: 6px 11px; }
+.btn-md { padding: 8px 14px; }
+.btn-lg { padding: 10px 16px; }
+
+/* Surfaces: text starts clear of the card edge. */
+.panel-head { padding: 15px 16px 0; }
+.panel-body { padding: 0 16px 16px; }
+.panel-body-flush { padding: 10px 0 0; }
+.stage-banner { padding: 16px 18px; }
+.next-step-bar { padding: 10px 14px; }
+.subnav-item { padding: 6px 11px; }
+.document { padding: 12px; gap: 11px; }
+.project-table-head { padding: 11px 16px; }
+.project-table-row { padding: 14px 16px; }
+.chat-bubble { padding: 14px 16px; }
+.chat-option { padding: 7px 12px; }
+
+/* Body copy inside cards gets a slightly looser line for the calmer look. */
+.panel-subtitle,
+.stage-banner p,
+.document-copy p,
+.chat-text,
+.chat-question-why { line-height: 1.65; }
+
+/* ---------- Text inset pass 2: labels flush against a bar or card edge ---------- */
+/* The project tab bar had no horizontal padding, so the right-hand "阶段 …" label sat on the
+   edge. Negative margin keeps the tabs aligned with the cards below; padding insets the label. */
+.project-subnav { margin-inline: -8px; padding-inline: 8px; }
+.subnav-meta { padding-inline: 2px; }
+
+/* Bottom status bar: text sat on the bar's own edge. */
+
+
+/* Skill matrix cards: the desktop skin reduced padding to 9px. */
+.skill-card { padding: 12px 13px; }
+.skill-card.detailed { padding: 13px; }
+
+/* Pipeline nodes and the dropzone keep a real inset at every breakpoint. */
+.process-node { padding: 8px 10px; }
+.dropzone { padding: 26px 18px; }
+
+/* Overflow menu rows. */
+.menu-pop { padding: 6px; }
+.menu-pop button { padding: 8px 10px; }
+
+
+
+/* Overflow menu: rows keep 8px from the menu edge. */
+.menu-pop { padding: 8px; }
+/* Flush panels put tables edge to edge; plain text inside them must still be inset. */
+.panel-body-flush > p,
+.panel-body-flush > .muted,
+.panel-body-flush .empty,
+.panel-body-flush .run-list > p { padding-inline: 16px; }
+
+/* Bottom bar: two more pixels of breathing room, text stays vertically centred. */
+.statusbar { height: 28px; flex-basis: 28px; }
+
+/* Flush panels host edge-to-edge tables; plain text rows still need a 16px inset. */
+.panel-body-flush > p,
+.panel-body-flush > .muted,
+.panel-body-flush > .empty,
+.panel-body-flush .history-list > p,
+.panel-body-flush .history-list > .muted,
+.panel-body-flush .run-list > p,
+.panel-body-flush .run-list > .muted { padding-inline: 16px; }

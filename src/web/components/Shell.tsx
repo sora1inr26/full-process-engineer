@@ -34,6 +34,7 @@ export function Shell() {
   const { data, loading } = useApi<{ projects: ProjectSummary[] }>('/projects', { pollMs: 10_000 });
   const isDesktop = document.documentElement.dataset.runtime === 'desktop';
   const pageRef = useRef<HTMLElement>(null);
+  const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -41,7 +42,11 @@ export function Shell() {
 
   useEffect(() => {
     pageRef.current?.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    pageRef.current?.focus({ preventScroll: true });
+    // The first render keeps the document's own tab order, so the skip link is reachable.
+    // Later route changes move focus into the content region.
+    const changed = lastPath.current !== null && lastPath.current !== location.pathname;
+    lastPath.current = location.pathname;
+    if (changed) pageRef.current?.focus({ preventScroll: true });
   }, [location.pathname]);
 
   useEffect(() => {
@@ -75,6 +80,7 @@ export function Shell() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">跳到主内容</a>
       <aside className={cn('sidebar', menuOpen && 'sidebar-open')}>
         <div className="brand">
           <Link to="/" className="brand-mark" aria-label="FPE home">
@@ -215,12 +221,12 @@ export function Shell() {
             </label>
           </div>
         </header>
-        <main className="page" ref={pageRef} tabIndex={-1}>
+        <main className="page" id="main-content" ref={pageRef} tabIndex={-1}>
           <Outlet />
         </main>
         <footer className="statusbar">
           <span className="statusbar-item"><i /> 本地运行</span>
-          <span>FPE v{bootstrap?.version ?? '1.4.0'}</span>
+          <span>FPE v{bootstrap?.version ?? '1.7.0'}</span>
           <span className="statusbar-data">数据保存在 data/</span>
           <span className="statusbar-right"><kbd>Ctrl K</kbd> 搜索或跳转</span>
         </footer>

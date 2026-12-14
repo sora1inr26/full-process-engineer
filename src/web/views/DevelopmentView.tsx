@@ -14,6 +14,7 @@ import type { ProjectDetail } from '../../shared/types';
 import { useApp } from '../context/AppContext';
 import { api, ApiError } from '../lib/api';
 import { cn, phaseMeta, relativeTime, vscodeUri } from '../lib/format';
+import { PreviewPanel } from '../components/PreviewPanel';
 import {
   ArtifactCard,
   Badge,
@@ -143,6 +144,8 @@ export function DevelopmentView({ detail, projectId, reload, notify, busy }: Pro
         <ArrowRight size={14} />
         <div className={cn('dev-step', snapshot.phase === 'ready_to_test' && 'done')}><span>05</span><strong>提交测试</strong><small>{snapshot.phase === 'ready_to_test' ? '已提交' : '待 DEV 验收'}</small></div>
       </div>
+
+      <PreviewPanel project={project} notify={notify} />
 
       <div className="stage-grid development-grid">
         <div className="stage-column">

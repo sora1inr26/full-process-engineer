@@ -16,6 +16,8 @@ interface ProjectRow {
   deploy_command: string;
   deploy_url: string;
   health_url: string;
+  preview_command: string;
+  preview_port: number | null;
   maintenance_mode: string;
   maintenance_start_date: string | null;
   maintenance_end_date: string | null;
@@ -102,6 +104,8 @@ function mapProject(row: ProjectRow): Project {
     deployCommand: row.deploy_command,
     deployUrl: row.deploy_url,
     healthUrl: row.health_url,
+    previewCommand: row.preview_command ?? '',
+    previewPort: row.preview_port ?? null,
     maintenanceMode: mode,
     maintenanceStartDate: row.maintenance_start_date,
     maintenanceEndDate: endDate,
@@ -146,6 +150,8 @@ export interface CreateProjectRecord {
   deployCommand: string;
   deployUrl: string;
   healthUrl: string;
+  previewCommand?: string;
+  previewPort?: number | null;
   workspacePath: string;
 }
 
@@ -157,9 +163,9 @@ export function insertProject(input: CreateProjectRecord): Project {
     run(
       `INSERT INTO projects (
         id, name, slug, client, description, status, current_stage, tech_stack,
-        test_command, deploy_command, deploy_url, health_url, workspace_path,
-        created_at, updated_at, archived_at
-      ) VALUES (?, ?, ?, ?, ?, 'active', 'requirements', ?, ?, ?, ?, ?, ?, ?, ?, NULL)`,
+        test_command, deploy_command, deploy_url, health_url, preview_command, preview_port,
+        workspace_path, created_at, updated_at, archived_at
+      ) VALUES (?, ?, ?, ?, ?, 'active', 'requirements', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)`,
       id,
       input.name,
       slug,
@@ -170,6 +176,8 @@ export function insertProject(input: CreateProjectRecord): Project {
       input.deployCommand,
       input.deployUrl,
       input.healthUrl,
+      input.previewCommand ?? '',
+      input.previewPort ?? null,
       input.workspacePath,
       timestamp,
       timestamp,
@@ -199,6 +207,8 @@ const mutableColumns = {
   deployCommand: 'deploy_command',
   deployUrl: 'deploy_url',
   healthUrl: 'health_url',
+  previewCommand: 'preview_command',
+  previewPort: 'preview_port',
   status: 'status',
   currentStage: 'current_stage',
 } as const;

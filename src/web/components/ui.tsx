@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type ButtonHTMLAttributes,
@@ -15,6 +16,7 @@ import { STAGE_META } from '../../shared/constants';
 import type { Artifact, Project, Run, Stage } from '../../shared/types';
 import { useApp } from '../context/AppContext';
 import { cn, formatDate, phaseMeta, relativeTime } from '../lib/format';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 export function Spinner({ size = 16 }: { size?: number }) {
   return <Loader2 size={size} className="spin" />;
@@ -156,6 +158,10 @@ export function Modal({
   footer?: ReactNode;
   width?: string;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useDialogFocus(open, dialogRef);
+
   useEffect(() => {
     if (!open) return;
     const handler = (event: KeyboardEvent) => {
@@ -174,15 +180,18 @@ export function Modal({
   return (
     <div className="modal-backdrop" onMouseDown={onClose}>
       <div
+        ref={dialogRef}
         className="modal"
         style={{ maxWidth: width }}
         onMouseDown={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
       >
         <header className="modal-head">
           <div>
-            <h2>{title}</h2>
+            <h2 id={titleId}>{title}</h2>
             {subtitle ? <p>{subtitle}</p> : null}
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="关闭">
@@ -458,9 +467,13 @@ export function RunList({ runs, compact }: { runs: Run[]; compact?: boolean }) {
 export function Toasts() {
   const { toasts, dismissToast } = useApp();
   return (
-    <div className="toasts">
+    <div className="toasts" role="region" aria-label="通知" aria-live="polite" aria-atomic="false">
       {toasts.map((toast) => (
-        <div className={cn('toast', 'toast-' + toast.tone)} key={toast.id}>
+        <div
+          className={cn('toast', 'toast-' + toast.tone)}
+          key={toast.id}
+          role={toast.tone === 'error' ? 'alert' : 'status'}
+        >
           {toast.tone === 'success' ? <Check size={16} /> : null}
           {toast.tone === 'error' ? <AlertCircle size={16} /> : null}
           <span>{toast.message}</span>

@@ -103,8 +103,8 @@ export function DashboardPage() {
               action={<Button variant="primary" onClick={openNewProject}><Plus size={16} /> 新建工作区</Button>}
             />
           ) : (
-            <div className="project-table" role="table" aria-label="项目工作区">
-              <div className="project-table-head" role="row">
+            <div className="project-table" role="list" aria-label="项目工作区">
+              <div className="project-table-head" aria-hidden="true">
                 <span>工作区</span>
                 <span>当前阶段</span>
                 <span>进度</span>
@@ -117,7 +117,7 @@ export function DashboardPage() {
                 const phase = phaseMeta(project.currentStage, project.stages[project.currentStage].phase);
                 const done = completedStages(project);
                 return (
-                  <Link to={'/projects/' + project.id} className="project-table-row" key={project.id} role="row">
+                  <Link to={'/projects/' + project.id} className="project-table-row" key={project.id} role="listitem">
                     <div className="project-table-title">
                       <strong>{project.name}</strong>
                       <span>{project.client || '未填写客户'} · {project.techStack || '未指定技术栈'}</span>
@@ -127,7 +127,7 @@ export function DashboardPage() {
                       ) : null}
                     </div>
                     <div><Badge tone={phase.tone} dot>{phase.label}</Badge></div>
-                    <div className="project-progress" aria-label={done + '/5 阶段完成'}>
+                    <div className="project-progress" role="img" aria-label={done + '/5 阶段完成'}>
                       {STAGES.map((stage: Stage) => (
                         <span
                           key={stage}

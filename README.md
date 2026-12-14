@@ -2,7 +2,7 @@
 
 **一个人，完成整个软件生命周期。**
 
-当前版本：**v1.4.0**
+当前版本：**v1.7.0**
 
 FPE 是一个本地优先的全流程工程工作台。它把需求、开发、测试、部署、运维收进同一个可审计的项目空间：模型负责执行，人负责判断；每一步都有产物、审核门、版本和回退路径。
 
@@ -103,9 +103,27 @@ admin 拥有所有工作区、所有阶段、所有审核动作的权限，并�
 
 ### 10. 工程技能
 
-提示词按阶段注入固定版本的专家/团队技能，包括 Matt Pocock、Jesse Vincent 的 Superpowers、Sentry Engineering、Microsoft Azure、Cloudflare 与 Playwright 社区技能。平台技能会根据项目技术栈条件启用。完整矩阵见 [docs/SKILLS.md](docs/SKILLS.md)，许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+提示词按阶段注入固定版本的专家/团队技能，包括 Matt Pocock、Jesse Vincent 的 Superpowers、Sentry Engineering、Microsoft Azure、Cloudflare、Playwright 与 Apple Design 社区技能。平台技能会根据项目技术栈条件启用。完整矩阵见 [docs/SKILLS.md](docs/SKILLS.md)，许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ![阶段技能矩阵](docs/assets/skills-matrix.png)
+
+### 11. 项目对话：先问清楚，再动手
+
+流水线里的模型是一次性生成，需求含糊时只能靠猜。FPE 给每个项目加了一个「对话」页签：
+
+- 多轮对话，历史以真正的 chat messages 传给模型（不是塞进提示词）；
+- 模型可以反问，反问渲染成文本、选项、是/否三种卡片，回答作为下一轮上下文；
+- 信息够了才给结论、理由、取舍与下一步；点「用结论生成需求」把它作为补充输入触发 M1，仍然要过 PM 审核；
+- 每一轮都落 runs 与活动记录，对话可清空，已有产物不受影响。
+
+### 12. 本地预览：先看效果，再提交测试
+
+开发阶段不该只看代码。项目设置里填**预览命令**（例如 `npm run dev`）和**预览端口**（例如 `5173`），开发页会出现「预览」面板：
+
+- 「启动预览」在工作区里执行这条命令，FPE 等端口就绪后把状态标成「运行中」；
+- 默认「在浏览器打开」，「内嵌查看」切出 iframe 直接看；
+- 支持停止、重新启动、刷新帧，日志留在面板里（最近 120 行）；
+- 只有 DEV 与超级管理员能起停，动作都进活动记录。
 
 ## 快速开始
 
@@ -252,7 +270,7 @@ src/
     workflow/   异步任务队列、上下文、处理器
   web/
     components/ 设计系统与通用组件
-    views/      五个阶段 + 变更 + 模型 + 活动
+    views/      五个阶段 + 对话 + 变更 + 模型 + 活动
     pages/      总览、项目、经验库、设置
 skills/         固定版本的阶段专家技能矩阵
 tests/          单元与 API 集成测试
@@ -265,6 +283,7 @@ scripts/        开发启动、演示数据、端到端冒烟
 - [项目介绍（详细版）](PROJECT_INTRODUCTION.md)
 - [阶段技能矩阵](docs/SKILLS.md)
 - [UI 可读性与交互规范](docs/UI_GUIDELINES.md)
+- [界面审计报告（Apple HIG）](docs/DESIGN_REVIEW.md)
 - [架构](docs/ARCHITECTURE.md)
 - [操作手册](docs/WORKFLOW.md)
 - [API](docs/API.md)

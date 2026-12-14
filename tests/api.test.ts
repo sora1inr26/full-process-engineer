@@ -75,7 +75,15 @@ beforeAll(() => {
 afterAll(async () => {
   await waitForQueueIdle();
   closeDb();
-  fs.rmSync(dataDir, { recursive: true, force: true });
+  // A killed preview process can still hold its workspace on Windows for a moment.
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    try {
+      fs.rmSync(dataDir, { recursive: true, force: true });
+      return;
+    } catch {
+      await sleep(200);
+    }
+  }
 });
 
 describe('FPE API', () => {
@@ -391,4 +399,161 @@ describe('FPE API', () => {
     );
     expect(restored.modelSettings.modelRoutes.coder?.source).toBe('global');
   });
+});
+
+describe('project chat', () => {
+  interface ChatThreadBody {
+    messages: Array<{ id: string; author: string; content: string; questions: Array<{ id: string; text: string }> }>;
+    pendingRun: { id: string } | null;
+    canPromote: boolean;
+  }
+
+  const postJson = (pathname: string, body: unknown, role = 'admin') =>
+    json<Record<string, unknown>>(pathname, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }, role);
+
+  it('asks back before proposing and feeds the answer into requirements', async () => {
+    const project = await createProject('Chat flow');
+
+    const empty = await json<ChatThreadBody>('/api/projects/' + project.id + '/chat');
+    expect(empty.messages).toHaveLength(0);
+    expect(empty.canPromote).toBe(true);
+
+    await postJson('/api/projects/' + project.id + '/chat', {
+      message: '我想加一个工单状态页，但不确定权限怎么分。',
+    });
+
+    const asked = await waitFor(
+      () => json<ChatThreadBody>('/api/projects/' + project.id + '/chat'),
+      (value) => value.messages.some((message) => message.author === 'assistant'),
+    );
+    const firstReply = asked.messages.find((message) => message.author === 'assistant');
+    expect(firstReply?.questions.length).toBeGreaterThan(0);
+    expect(asked.messages.find((message) => message.author === 'user')?.content).toContain('工单状态页');
+
+    await postJson('/api/projects/' + project.id + '/chat', {
+      message: '关于「这个功能主要给谁用？」：外部客户',
+    });
+
+    const answered = await waitFor(
+      () => json<ChatThreadBody>('/api/projects/' + project.id + '/chat'),
+      (value) => value.messages.filter((message) => message.author === 'assistant').length === 2,
+    );
+    const lastReply = answered.messages.at(-1);
+    expect(lastReply?.author).toBe('assistant');
+    expect(lastReply?.questions).toHaveLength(0);
+    expect(lastReply?.content.length).toBeGreaterThan(20);
+
+    const promoted = await postJson('/api/projects/' + project.id + '/chat/promote', {});
+    expect(String(promoted.runId ?? '')).not.toBe('');
+
+    const detail = await waitFor(
+      () => json<Detail>('/api/projects/' + project.id),
+      (value) => value.artifacts.some((artifact) => artifact.kind === 'requirements_spec'),
+    );
+    expect(detail.artifacts.map((artifact) => artifact.kind)).toContain('requirements_spec');
+  }, 40_000);
+
+  it('rejects an empty message and a promote without permission', async () => {
+    const project = await createProject('Chat guards');
+    const blank = await request('/api/projects/' + project.id + '/chat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: '   ' }),
+    });
+    expect(blank.status).toBe(400);
+
+    const denied = await request('/api/projects/' + project.id + '/chat/promote', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({}),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } as RequestInit, 'tester');
+    expect(denied.status).toBe(403);
+  }, 20_000);
+});
+
+describe('local preview', () => {
+  interface PreviewBody {
+    state: string;
+    configured: boolean;
+    port: number | null;
+    url: string | null;
+    error: string | null;
+    logs: string[];
+  }
+
+  it('reports idle, refuses without configuration, and only lets DEV start it', async () => {
+    const project = await createProject('Preview guard');
+
+    const idle = await json<PreviewBody>('/api/projects/' + project.id + '/preview');
+    expect(idle.state).toBe('idle');
+    expect(idle.configured).toBe(false);
+    expect(idle.url).toBeNull();
+
+    const denied = await request(
+      '/api/projects/' + project.id + '/preview/start',
+      { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' },
+      'tester',
+    );
+    expect(denied.status).toBe(403);
+
+    const missing = await request('/api/projects/' + project.id + '/preview/start', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: '{}',
+    });
+    expect(missing.status).toBe(400);
+  }, 20_000);
+
+  it('starts the configured command, waits for the port and stops it', async () => {
+    const project = await createProject('Preview run');
+    const port = 41000 + (Date.now() % 3000);
+    fs.writeFileSync(
+      path.join(project.workspacePath, 'preview.cjs'),
+      [
+        "const http = require('node:http');",
+        'http',
+        "  .createServer((request, response) => {",
+        "    response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });",
+        "    response.end('<h1>preview ok</h1>');",
+        '  })',
+        '  .listen(' + port + ", '127.0.0.1');",
+      ].join('\n'),
+    );
+
+    await json('/api/projects/' + project.id, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ previewCommand: 'node preview.cjs', previewPort: port }),
+    });
+
+    const starting = await json<PreviewBody>('/api/projects/' + project.id + '/preview/start', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: '{}',
+    });
+    expect(['starting', 'running']).toContain(starting.state);
+    expect(starting.url).toBe('http://127.0.0.1:' + port);
+
+    const running = await waitFor(
+      () => json<PreviewBody>('/api/projects/' + project.id + '/preview'),
+      (value) => value.state === 'running' || value.state === 'failed',
+      30_000,
+    );
+    expect(running.state).toBe('running');
+
+    const response = await fetch('http://127.0.0.1:' + port + '/');
+    expect(await response.text()).toContain('preview ok');
+
+    const stopped = await json<PreviewBody>('/api/projects/' + project.id + '/preview/stop', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: '{}',
+    });
+    expect(stopped.state).toBe('stopped');
+  }, 60_000);
 });

@@ -294,6 +294,30 @@ const migrations: Migration[] = [
       CREATE INDEX idx_ops_reminders_project ON ops_reminders(project_id, status, due_date);
     `,
   },
+  {
+    version: 6,
+    name: 'project chat thread',
+    sql: `
+      CREATE TABLE chat_messages (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        author TEXT NOT NULL,
+        content TEXT NOT NULL DEFAULT '',
+        questions TEXT NOT NULL DEFAULT '[]',
+        run_id TEXT,
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_chat_messages_project ON chat_messages(project_id, created_at);
+    `,
+  },
+  {
+    version: 7,
+    name: 'project preview command',
+    sql: `
+      ALTER TABLE projects ADD COLUMN preview_command TEXT NOT NULL DEFAULT '';
+      ALTER TABLE projects ADD COLUMN preview_port INTEGER;
+    `,
+  },
 ];
 
 export function migrate() {

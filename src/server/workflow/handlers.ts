@@ -13,6 +13,7 @@ import {
   setDefectStatus,
 } from '../db/repositories/delivery';
 import { logEvent } from '../db/repositories/events';
+import { insertChatMessage } from '../db/repositories/chat';
 import {
   getChangeRequest,
   getOpsRequest,
@@ -27,7 +28,7 @@ import { applyGeneratedFiles } from '../services/workspace';
 import { writeRequirementsBaseline } from '../services/artifact-files';
 import { publish } from '../services/events';
 import { stripFence } from './json';
-import { codegenSchema, defectAnalysisSchema, parseJsonObject, parseOpsTasks, retroSchema } from './json';
+import { codegenSchema, defectAnalysisSchema, parseChatReply, parseJsonObject, parseOpsTasks, retroSchema } from './json';
 import { enqueueTask } from './queue';
 import type { WorkflowOptions } from './options';
 import type { AiTask, ModelRoute } from '../ai/types';
@@ -471,6 +472,20 @@ export async function handleRun(input: HandleInput): Promise<HandleResult> {
       return { artifactId: artifact.id, output: parsed.summary };
     }
 
+    case 'chat': {
+      const parsed = parseChatReply(text);
+      insertChatMessage({
+        projectId: run.projectId,
+        author: 'assistant',
+        content: parsed.reply,
+        questions: parsed.questions,
+        runId: run.id,
+      });
+      log(run, '对话助手已回复。', { questions: parsed.questions.length });
+      publish('chat.message', { projectId: run.projectId, runId: run.id }, run.projectId);
+      return { output: parsed.reply };
+    }
+
     default:
       throw badRequest('未知的模型步骤：' + run.step);
   }
@@ -483,6 +498,13 @@ export async function handleFailure(runId: string, message: string): Promise<voi
   if (!project) return;
   const short = message.slice(0, 240);
   switch (run.step as AiTask) {
+    case 'chat':
+      insertChatMessage({
+        projectId: run.projectId,
+        author: 'system',
+        content: '这次回复失败了：' + short + '\n\n可以重新发送，或在设置里换一个模型。',
+      });
+      break;
     case 'requirements_spec':
     case 'requirements_review':
     case 'requirements_prd':
